@@ -41,7 +41,7 @@ resource "linode_stackscript" "bootstrap" {
     mkdir -p /home/$ADMIN_USERNAME/.local/bin/
     mv topgrade /home/$ADMIN_USERNAME/.local/bin/
     mkdir -p /home/$ADMIN_USERNAME/.config/topgrade.d/
-    echo "[misc]\ndisable = [\"firmware\"]" > /home/$ADMIN_USERNAME/.config/topgrade.d/topgrade.toml
+    printf "[misc]\ndisable = [\"firmware\"]" > /home/$ADMIN_USERNAME/.config/topgrade.d/topgrade.toml
     chown -R "$ADMIN_USERNAME":"$ADMIN_USERNAME" /home/$ADMIN_USERNAME/.config/topgrade.d/
 
     DEBIAN_FRONTEND=noninteractive apt-get -y purge ufw -qq >/dev/null
